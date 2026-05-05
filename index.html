@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stunning To-Do</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <header>
+            <h1>Tasks</h1>
+            <p id="current-date">Today</p>
+        </header>
+
+        <form id="add-task-form">
+            <input type="text" id="task-title" placeholder="What do you need to do?" required autocomplete="off">
+            <div class="input-row">
+                <input type="date" id="task-date" required>
+                <input type="time" id="task-time" required>
+                <select id="task-category" required>
+                    <option value="" disabled selected>Category</option>
+                    <option value="Personal">Personal</option>
+                    <option value="Work">Work</option>
+                    <option value="Shopping">Shopping</option>
+                    <option value="Health">Health</option>
+                </select>
+                <button type="submit" id="add-btn"><i class="fa-solid fa-plus"></i></button>
+            </div>
+        </form>
+
+        <div class="filters">
+            <button class="filter-btn active" data-filter="All">All</button>
+            <button class="filter-btn" data-filter="Personal">Personal</button>
+            <button class="filter-btn" data-filter="Work">Work</button>
+            <button class="filter-btn" data-filter="Shopping">Shopping</button>
+            <button class="filter-btn" data-filter="Health">Health</button>
+        </div>
+
+        <ul id="task-list">
+            <!-- Tasks will be injected here by JS -->
+        </ul>
+    </div>
+
+    <!-- Edit Modal -->
+    <div class="modal-overlay" id="edit-modal">
+        <div class="modal-content">
+            <h2>Edit Task</h2>
+            <form id="edit-task-form">
+                <input type="text" id="edit-task-title" required>
+                <input type="date" id="edit-task-date" required>
+                <input type="time" id="edit-task-time" required>
+                <select id="edit-task-category" required>
+                    <option value="Personal">Personal</option>
+                    <option value="Work">Work</option>
+                    <option value="Shopping">Shopping</option>
+                    <option value="Health">Health</option>
+                </select>
+                <div class="modal-actions">
+                    <button type="button" id="cancel-edit-btn">Cancel</button>
+                    <button type="submit" id="save-edit-btn">Save</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
